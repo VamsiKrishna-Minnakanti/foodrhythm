@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Home, Camera, Search, BarChart3, User } from "lucide-react";
+import { Home, Camera, Search, BarChart3, User, Leaf } from "lucide-react";
 import type { ReactNode } from "react";
 
 const NAV = [
@@ -8,6 +8,7 @@ const NAV = [
   { to: "/log", label: "Snap", icon: Camera, primary: true },
   { to: "/reports", label: "Reports", icon: BarChart3 },
   { to: "/profile", label: "Profile", icon: User },
+  { to: "/coach", label: "Tavi", icon: Leaf },
 ] as const;
 
 export function AppShell({ children, title, subtitle }: { children: ReactNode; title?: string; subtitle?: string }) {

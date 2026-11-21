@@ -6,6 +6,7 @@ export interface PlateItem {
   name: string;
   grams: number;
   gramsEstimated: boolean; // true = AI guessed the amount, user hasn't confirmed
+  nutritionEstimated?: boolean; // AI-generated nutrition remains marked after portion confirmation
   kcalPer100: number;
   proteinPer100: number;
   carbsPer100: number;

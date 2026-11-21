@@ -70,6 +70,7 @@ function Today() {
                     <div className="min-w-0"><p className="truncate font-bold text-foreground">{m.title}</p>
                       <p className="truncate text-xs text-muted-foreground">{m.items.map((i) => `${i.name} ${i.grams}g`).join(" · ")}{m.oilTsp ? ` · oil ${m.oilTsp} tsp` : ""}</p>
                       {n > 0 && <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-estimate-foreground"><Sparkles className="h-3 w-3" />{n} amount{n > 1 ? "s" : ""} still estimated</p>}
+                      {m.items.some((item) => item.nutritionEstimated) && <p className="text-[11px] font-bold text-estimate-foreground">AI-estimated nutrition</p>}
                     </div>
                     <p className="ml-3 shrink-0 font-display text-lg font-semibold text-foreground">{Math.round(mealTotals(m).kcal)}</p>
                   </Link></li>); })}

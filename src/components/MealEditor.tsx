@@ -65,6 +65,7 @@ export function MealEditor({ draft, onChange }: { draft: Draft; onChange: (d: Dr
                 <div className="min-w-0">
                   <input aria-label="Food name" value={it.name} onChange={(e) => setItem(idx, { name: e.target.value })} className="w-full bg-transparent text-base font-bold text-foreground outline-none" />
                   <p className="text-xs text-muted-foreground">{Math.round(t.kcal)} kcal · {it.kcalPer100} kcal per 100 g</p>
+                  {it.nutritionEstimated && <p className="text-xs font-bold text-estimate-foreground">AI-estimated nutrition</p>}
                 </div>
                 <button type="button" aria-label={`Remove ${it.name}`} onClick={() => onChange({ ...draft, items: draft.items.filter((_, i) => i !== idx) })} className="text-muted-foreground"><Trash2 className="h-4 w-4" /></button>
               </div>

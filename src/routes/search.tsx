@@ -1,7 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Search as SearchIcon, Plus, Loader2, ScanBarcode } from "lucide-react";
+import { Search as SearchIcon, Plus, Loader2, ScanBarcode, Sparkles } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Button } from "@/components/ui/button";
+import { AiFoodResult } from "@/components/AiFoodResult";
+import { estimateFoodByName } from "@/lib/food-ai.functions";
+import type { PlateItem } from "@/lib/nutrition";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
@@ -22,6 +27,17 @@ function SearchPage() {
   const navigate = useNavigate();
   const [mealType, setMealType] = useState<MealType>(meal ?? (defaultMealType() as MealType));
   const [q, setQ] = useState("");
+  const estimate = useServerFn(estimateFoodByName);
+  const [aiFood, setAiFood] = useState<PlateItem | null>(null);
+  const [aiNotes, setAiNotes] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState("");
+  async function generateFood() {
+    setAiBusy(true); setAiError(""); setAiFood(null);
+    try { const result = await estimate({ data: { query: q.trim() } }); setAiFood(result.food); setAiNotes(result.notes); }
+    catch (error) { setAiError(error instanceof Error ? error.message : "AI food search is unavailable."); }
+    finally { setAiBusy(false); }
+  }
   const [term, setTerm] = useState("");
   const [grams, setGrams] = useState<Record<string, number>>({});
   const off = useQuery({ queryKey: ["off", term], queryFn: () => searchOpenFoodFacts(term), enabled: term.length > 1, staleTime: 60_000 });
@@ -32,13 +48,16 @@ function SearchPage() {
     <AppShell title="Add food" subtitle="Search">
       <form onSubmit={(e) => { e.preventDefault(); setTerm(q.trim()); }} className="flex items-center gap-2 rounded-2xl border border-input bg-card px-4 py-3">
         <SearchIcon className="h-5 w-5 text-muted-foreground" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sambar, oats, Amul butter…" className="flex-1 bg-transparent text-foreground outline-none" />
+        <input aria-label="Search foods" maxLength={300} value={q} onChange={(e) => { setQ(e.target.value); setAiFood(null); setAiError(""); }} placeholder="Sambar, oats, Amul butter…" className="min-w-0 flex-1 bg-transparent text-foreground outline-none" disabled={aiBusy} />
         {off.isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
       </form>
+      <Button variant="outline" disabled={q.trim().length < 2 || aiBusy} onClick={generateFood} className="mt-3 h-12 w-full border-primary/30 bg-secondary text-primary">{aiBusy ? <Loader2 className="animate-spin" /> : <Sparkles />}{aiBusy ? "Estimating food…" : "Generate this food with AI"}</Button>
+      {aiError && <p role="alert" className="mt-3 text-sm text-destructive">{aiError}</p>}
       <Link to="/scan" className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-secondary py-3 font-semibold text-secondary-foreground"><ScanBarcode className="h-5 w-5" />Scan a barcode</Link>
       <div className="mt-3 flex gap-2 overflow-x-auto">
         {MEAL_TYPES.map((t) => <button key={t} type="button" onClick={() => setMealType(t)} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold", mealType === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{t}</button>)}
       </div>
+      {aiFood && <AiFoodResult food={aiFood} notes={aiNotes} onChange={setAiFood} onLog={() => { actions.addMeal({ id: crypto.randomUUID(), loggedAt: Date.now(), date: todayKey(), mealType, title: aiFood.name, items: [aiFood], oilTsp: 0, oilEstimated: false, source: "search" }); toast.success(`Added to ${mealType}`); void navigate({ to: "/" }); }} />}
       <p className="mt-3 text-xs text-muted-foreground">Press enter to also search packaged foods (Open Food Facts).</p>
       {off.isError && <p className="mt-2 text-sm text-destructive">Packaged food search is unavailable right now.</p>}
       <ul className="mt-3 space-y-2">
