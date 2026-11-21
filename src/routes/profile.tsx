@@ -1,0 +1,30 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AppShell } from "@/components/AppShell";
+import { useStore, actions } from "@/lib/store";
+import { ACTIVITY, GOALS, dailyCalorieGoal, type Activity, type Goal, type Profile } from "@/lib/nutrition";
+
+export const Route = createFileRoute("/profile")({
+  head: () => ({ meta: [ { title: "Profile — FitTrack" }, { name: "description", content: "Set your body stats and goal to get a personal daily calorie target." }, { property: "og:title", content: "Profile — FitTrack" }, { property: "og:description", content: "Set your body stats and goal to get a personal daily calorie target." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  component: ProfilePage,
+});
+
+const field = "w-full rounded-2xl border border-input bg-card px-4 py-3 text-foreground outline-none focus:ring-2 focus:ring-ring";
+function ProfilePage() {
+  const { profile } = useStore();
+  const set = (p: Partial<Profile>) => actions.setProfile({ ...profile, ...p });
+  const num = (k: "age" | "weightKg" | "heightCm", label: string) => (
+    <label className="block"><span className="text-sm font-semibold text-muted-foreground">{label}</span><input inputMode="decimal" value={profile[k]} onChange={(e) => set({ [k]: parseFloat(e.target.value) || 0 })} className={field} /></label>
+  );
+  return (
+    <AppShell title="Your profile" subtitle="Goals">
+      <div className="bg-hero mb-5 rounded-3xl p-5 text-primary-foreground"><p className="text-sm opacity-80">Daily calorie goal</p><p className="font-display text-4xl font-semibold">{dailyCalorieGoal(profile)} kcal</p></div>
+      <div className="space-y-3">
+        <label className="block"><span className="text-sm font-semibold text-muted-foreground">Name</span><input value={profile.name} onChange={(e) => set({ name: e.target.value })} className={field} /></label>
+        <label className="block"><span className="text-sm font-semibold text-muted-foreground">Sex</span><select value={profile.sex} onChange={(e) => set({ sex: e.target.value as Profile["sex"] })} className={field}><option value="male">Male</option><option value="female">Female</option></select></label>
+        <div className="grid grid-cols-3 gap-2">{num("age", "Age")}{num("weightKg", "Weight kg")}{num("heightCm", "Height cm")}</div>
+        <label className="block"><span className="text-sm font-semibold text-muted-foreground">Activity</span><select value={profile.activity} onChange={(e) => set({ activity: e.target.value as Activity })} className={field}>{Object.entries(ACTIVITY).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
+        <label className="block"><span className="text-sm font-semibold text-muted-foreground">Goal</span><select value={profile.goal} onChange={(e) => set({ goal: e.target.value as Goal })} className={field}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
+      </div>
+    </AppShell>
+  );
+}

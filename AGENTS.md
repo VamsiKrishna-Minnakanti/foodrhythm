@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FitTrack decisions
+- Meal data and profile live in device localStorage via src/lib/store.ts (mirrors the original Android app's on-device DB; no accounts yet).
+- Nutrition is stored per 100 g with grams + an `estimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.
+- Photo meal estimation runs in a server function (src/lib/meal-ai.functions.ts) through the AI gateway; never call the model from the browser.
+- Native Android/iOS builds are planned via Capacitor wrapping this web app; keep features web-standard (file input camera capture, no Node-only APIs).
