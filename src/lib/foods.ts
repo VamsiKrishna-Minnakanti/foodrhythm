@@ -20,3 +20,21 @@ export async function searchOpenFoodFacts(q: string): Promise<F[]> {
     return f(`${p.product_name}${p.brands ? ` (${p.brands.split(",")[0]})` : ""}`, 100, Math.round(n["energy-kcal_100g"] ?? 0), n["proteins_100g"] ?? 0, n["carbohydrates_100g"] ?? 0, n["fat_100g"] ?? 0);
   });
 }
+
+export interface BarcodeProduct { food: F; servingGrams: number | null }
+/** Turns an Open Food Facts product into a per-100 g food; null when calories are missing. */
+export function parseOffProduct(p: { product_name?: string; brands?: string; nutriments?: Record<string, number>; serving_quantity?: number | string }): BarcodeProduct | null {
+  const n = p.nutriments ?? {};
+  const kcal = n["energy-kcal_100g"] ?? (n["energy_100g"] != null ? n["energy_100g"] / 4.184 : undefined);
+  if (!p.product_name || kcal == null) return null;
+  const sq = Number(p.serving_quantity);
+  const servingGrams = Number.isFinite(sq) && sq > 0 ? Math.round(sq) : null;
+  return { food: f(`${p.product_name}${p.brands ? ` (${p.brands.split(",")[0]})` : ""}`, servingGrams ?? 100, Math.round(kcal), n["proteins_100g"] ?? 0, n["carbohydrates_100g"] ?? 0, n["fat_100g"] ?? 0), servingGrams };
+}
+export async function lookupBarcode(code: string): Promise<BarcodeProduct | null> {
+  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,brands,nutriments,serving_quantity`);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("Lookup failed");
+  const j = (await r.json()) as { status?: number; product?: Parameters<typeof parseOffProduct>[0] };
+  return j.status === 1 && j.product ? parseOffProduct(j.product) : null;
+}

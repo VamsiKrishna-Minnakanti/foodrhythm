@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Search as SearchIcon, Plus, Loader2 } from "lucide-react";
+import { Search as SearchIcon, Plus, Loader2, ScanBarcode } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { HOME_FOODS, searchOpenFoodFacts } from "@/lib/foods";
@@ -34,6 +35,7 @@ function SearchPage() {
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sambar, oats, Amul butter…" className="flex-1 bg-transparent text-foreground outline-none" />
         {off.isFetching && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
       </form>
+      <Link to="/scan" className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-secondary py-3 font-semibold text-secondary-foreground"><ScanBarcode className="h-5 w-5" />Scan a barcode</Link>
       <div className="mt-3 flex gap-2 overflow-x-auto">
         {MEAL_TYPES.map((t) => <button key={t} type="button" onClick={() => setMealType(t)} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold", mealType === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>{t}</button>)}
       </div>

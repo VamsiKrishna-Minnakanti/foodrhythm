@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LogRouteImport } from './routes/log'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as MealIdRouteImport } from './routes/meal.$id'
 
@@ -36,6 +37,11 @@ const ReportsRoute = ReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/log': typeof LogRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
+  '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/meal/$id': typeof MealIdRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/log': typeof LogRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
+  '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/meal/$id': typeof MealIdRoute
 }
@@ -69,20 +77,23 @@ export interface FileRoutesById {
   '/log': typeof LogRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
+  '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/meal/$id': typeof MealIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/log' | '/profile' | '/reports' | '/search' | '/meal/$id'
+  fullPaths:
+    '/' | '/log' | '/profile' | '/reports' | '/scan' | '/search' | '/meal/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/log' | '/profile' | '/reports' | '/search' | '/meal/$id'
+  to: '/' | '/log' | '/profile' | '/reports' | '/scan' | '/search' | '/meal/$id'
   id:
     | '__root__'
     | '/'
     | '/log'
     | '/profile'
     | '/reports'
+    | '/scan'
     | '/search'
     | '/meal/$id'
   fileRoutesById: FileRoutesById
@@ -92,6 +103,7 @@ export interface RootRouteChildren {
   LogRoute: typeof LogRoute
   ProfileRoute: typeof ProfileRoute
   ReportsRoute: typeof ReportsRoute
+  ScanRoute: typeof ScanRoute
   SearchRoute: typeof SearchRoute
   MealIdRoute: typeof MealIdRoute
 }
@@ -126,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -148,6 +167,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogRoute: LogRoute,
   ProfileRoute: ProfileRoute,
   ReportsRoute: ReportsRoute,
+  ScanRoute: ScanRoute,
   SearchRoute: SearchRoute,
   MealIdRoute: MealIdRoute,
 }
