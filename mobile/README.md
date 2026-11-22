@@ -4,14 +4,16 @@ This is a Capacitor native shell for the hosted FitTrack app, not an APK or IPA.
 
 ## Connect to FitTrack
 
-1. Publish FitTrack in Lovable and copy its published HTTPS address (not the preview address).
+1. Use FitTrack's published HTTPS address: `https://app-improvement-garden.lovable.app` (not the preview address).
 2. Install Node.js 22 or newer and run `npm install` in this folder.
-3. Run `npm run configure -- https://YOUR-PUBLISHED-FITTRACK-ADDRESS` using your actual published address.
+3. Run `npm run configure -- https://app-improvement-garden.lovable.app`.
 4. Run `npm run sync`.
 
 The provisional application ID is `app.fittrack.mobile`. Replace it in the config and native projects before store registration if you have a company-owned identifier. Do not put secret API keys in this shell.
 
 ## Android APK
+
+See [Android APK build steps](ANDROID-APK-BUILD.md) for exact setup, build, installation and device checks using the published FitTrack address.
 
 Install Android Studio and the SDK/JDK required by the generated project. Open this folder's `android` project with `npm run android`. Let Gradle sync, connect an Android phone, and run the app.
 
