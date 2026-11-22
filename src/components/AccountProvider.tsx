@@ -8,7 +8,10 @@ import { loadCloudProfile } from "@/lib/coach.functions";
 import { actions } from "@/lib/store";
 import { toast } from "sonner";
 
-const AccountContext = createContext<{ user: User | null; ready: boolean }>({ user: null, ready: false });
+const AccountContext = createContext<{ user: User | null; ready: boolean }>({
+  user: null,
+  ready: false,
+});
 export const useAccount = () => useContext(AccountContext);
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -18,21 +21,38 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   useEffect(() => {
     let active = true;
-    void supabase.auth.getUser().then(({ data }) => { if (active) { setUser(data.user); setReady(true); } });
+    void supabase.auth.getUser().then(({ data }) => {
+      if (active) {
+        setUser(data.user);
+        setReady(true);
+      }
+    });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED", "PASSWORD_RECOVERY"].includes(event)) return;
-      setUser(session?.user ?? null); setReady(true);
+      setUser(session?.user ?? null);
+      setReady(true);
       if (event === "SIGNED_OUT") queryClient.clear();
       else void queryClient.invalidateQueries();
       void router.invalidate();
     });
-    return () => { active = false; data.subscription.unsubscribe(); };
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, [queryClient, router]);
   useEffect(() => {
-    if (!user) return;
+    if (!user?.id) return;
     let active = true;
-    void loadProfile().then((profile) => { if (active && profile) actions.setProfile(profile); }).catch(() => { if (active) toast.error("Your saved profile couldn't be loaded."); });
-    return () => { active = false; };
+    void loadProfile()
+      .then((profile) => {
+        if (active && profile) actions.setProfile(profile);
+      })
+      .catch(() => {
+        if (active) toast.error("Your saved profile couldn't be loaded.");
+      });
+    return () => {
+      active = false;
+    };
   }, [user?.id, loadProfile]);
   return <AccountContext.Provider value={{ user, ready }}>{children}</AccountContext.Provider>;
 }

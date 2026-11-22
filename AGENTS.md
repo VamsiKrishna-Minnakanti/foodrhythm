@@ -30,7 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## FitTrack decisions
-- Meal data and profile live in device localStorage via src/lib/store.ts (mirrors the original Android app's on-device DB; no accounts yet).
 - Meal logs stay device-local; signed-in profiles sync explicitly through owner-scoped server functions and hydrate the local profile at sign-in.
 - Nutrition is stored per 100 g with grams + an `estimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.
 - Photo meal estimation runs in a server function (src/lib/meal-ai.functions.ts) through the AI gateway; never call the model from the browser.
