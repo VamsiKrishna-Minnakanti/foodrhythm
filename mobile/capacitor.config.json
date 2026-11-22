@@ -1,0 +1,7 @@
+{
+  "appId": "app.fittrack.mobile",
+  "appName": "FitTrack",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "automatic" }
+}

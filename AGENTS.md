@@ -35,5 +35,5 @@ use the editor.
 - Nutrition is stored per 100 g with grams + an `estimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.
 - Photo meal estimation runs in a server function (src/lib/meal-ai.functions.ts) through the AI gateway; never call the model from the browser.
 - Text food estimates use a server function and validated per-100 g nutrition including oil; retain a separate nutrition-estimated flag so confirming grams cannot imply verified nutrition.
-- Native Android/iOS builds are planned via Capacitor wrapping this web app; keep features web-standard (file input camera capture, no Node-only APIs).
+- Native Android/iOS shells live in mobile/ as an independent Capacitor package loading a configured published HTTPS origin; TanStack server code stays hosted. Keep app features web-standard and never use the viewer-gated preview address for distribution.
 - The coach uses one account-owned conversation, authenticated streaming HTTP, AI Elements message parts, and saves completed responses only; full saved history is loaded with pagination.
