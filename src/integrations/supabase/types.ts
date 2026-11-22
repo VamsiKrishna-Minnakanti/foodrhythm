@@ -38,6 +38,24 @@ export type Database = {
         }
         Relationships: []
       }
+      meal_logs: {
+        Row: {
+          data: Json
+          id: string
+          user_id: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          user_id: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           data: Json | null

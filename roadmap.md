@@ -1,5 +1,7 @@
 # FitTrack roadmap
-- [x] AI nutrition coach named Tavi, one ongoing conversation saved across devices with sign-in
+- [x] Rename the nutrition coach to Savy
+- [x] Sync meal logs privately across devices, including edits and deletions
+- [x] AI nutrition coach, one ongoing conversation saved across devices with sign-in
 - [x] Sync profile across devices when signed in
 - [x] AI food search with editable, visibly estimated nutrition
 - [x] Rebuild FitTrack as mobile web app (dashboard, food search, reports, profile)

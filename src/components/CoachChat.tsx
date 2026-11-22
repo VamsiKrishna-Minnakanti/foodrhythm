@@ -88,7 +88,7 @@ export function CoachChat() {
         }),
         signal: control.signal,
       });
-      if (!response.ok || !response.body) throw new Error("Couldn't reach Tavi. Please try later.");
+      if (!response.ok || !response.body) throw new Error("Couldn't reach Savy. Please try later.");
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -143,7 +143,7 @@ export function CoachChat() {
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
-        AI guidance, not medical advice. Based on meals logged on this device.
+        AI guidance, not medical advice. Based on your logged meals.
       </p>
       <Conversation className="h-[min(38dvh,650px)] min-h-48">
         <ConversationContent className="px-0">
@@ -173,7 +173,7 @@ export function CoachChat() {
               </MessageContent>
             </Message>
           ))}
-          {status === "submitted" && <Shimmer>Tavi is thinking…</Shimmer>}
+          {status === "submitted" && <Shimmer>Savy is thinking…</Shimmer>}
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
@@ -205,11 +205,11 @@ export function CoachChat() {
         <PromptInputTextarea
           ref={textarea}
           autoFocus
-          aria-label="Message Tavi"
+          aria-label="Message Savy"
           maxLength={2000}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Tavi about your nutrition…"
+          placeholder="Ask Savy about your nutrition…"
         />
         <PromptInputFooter className="justify-end">
           <PromptInputSubmit

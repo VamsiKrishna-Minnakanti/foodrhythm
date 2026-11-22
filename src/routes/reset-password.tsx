@@ -51,7 +51,7 @@ function ResetPassword() {
           {message || (!recovery ? "Open the password reset link from your email." : "")}
         </p>
         <Button asChild variant="link">
-          <Link to="/coach">Back to Tavi</Link>
+          <Link to="/coach">Back to Savy</Link>
         </Button>
       </form>
     </AppShell>

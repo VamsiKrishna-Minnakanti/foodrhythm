@@ -5,7 +5,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { loadCloudProfile } from "@/lib/coach.functions";
-import { actions } from "@/lib/store";
+import { actions, mealSync } from "@/lib/store";
+import { MealSync } from "./MealSync";
 import { toast } from "sonner";
 
 const AccountContext = createContext<{ user: User | null; ready: boolean }>({
@@ -23,12 +24,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     let active = true;
     void supabase.auth.getUser().then(({ data }) => {
       if (active) {
+        mealSync.switchAccount(data.user?.id ?? null);
         setUser(data.user);
         setReady(true);
       }
     });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED", "PASSWORD_RECOVERY"].includes(event)) return;
+      mealSync.switchAccount(session?.user.id ?? null);
       setUser(session?.user ?? null);
       setReady(true);
       if (event === "SIGNED_OUT") queryClient.clear();
@@ -54,5 +57,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, [user?.id, loadProfile]);
-  return <AccountContext.Provider value={{ user, ready }}>{children}</AccountContext.Provider>;
+  return (
+    <AccountContext.Provider value={{ user, ready }}>
+      {user && <MealSync key={user.id} userId={user.id} />}
+      {children}
+    </AccountContext.Provider>
+  );
 }

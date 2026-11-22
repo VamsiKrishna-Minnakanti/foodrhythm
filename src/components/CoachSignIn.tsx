@@ -60,10 +60,10 @@ export function CoachSignIn() {
           ? "Create your account"
           : mode === "forgot"
             ? "Reset your password"
-            : "Sign in to talk with Tavi"}
+            : "Sign in to talk with Savy"}
       </h2>
       <p className="text-sm text-muted-foreground">
-        Your conversation and saved profile stay with your account. Meal logs stay on this device.
+        Your meals, conversation and saved profile stay private to your account across devices.
       </p>
       {mode !== "forgot" && (
         <div className="grid gap-2">

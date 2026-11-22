@@ -10,15 +10,15 @@ import { LogOut, Leaf } from "lucide-react";
 export const Route = createFileRoute("/coach")({
   head: () => ({
     meta: [
-      { title: "Tavi nutrition coach — FitTrack" },
+      { title: "Savy nutrition coach — FitTrack" },
       {
         name: "description",
-        content: "Talk with Tavi about your logged meals and practical nutrition goals.",
+        content: "Talk with Savy about your logged meals and practical nutrition goals.",
       },
-      { property: "og:title", content: "Tavi nutrition coach — FitTrack" },
+      { property: "og:title", content: "Savy nutrition coach — FitTrack" },
       {
         property: "og:description",
-        content: "Talk with Tavi about your logged meals and practical nutrition goals.",
+        content: "Talk with Savy about your logged meals and practical nutrition goals.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -30,7 +30,7 @@ function Coach() {
   const { user, ready } = useAccount();
   const client = useQueryClient();
   return (
-    <AppShell title="Tavi" subtitle="Your nutrition coach">
+    <AppShell title="Savy" subtitle="Your nutrition coach">
       <div className="mb-4 flex items-center gap-3 border-b border-border pb-4">
         <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
           <Leaf className="size-6" />
