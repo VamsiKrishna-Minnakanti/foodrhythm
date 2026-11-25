@@ -32,7 +32,7 @@ use the editor.
 ## FoodRhythm decisions
 - Signed-in meals use owner-scoped server functions with RLS, per-account local caches and durable mutation queues; realtime and focus refresh remote changes. Guest meals import only through explicit ownership confirmation to avoid account leakage. Last successful save wins for concurrent edits to the same meal.
 - Signed-in profiles sync explicitly through owner-scoped server functions and hydrate the local profile at sign-in.
-- Nutrition is stored per 100 g with grams + an `estimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.
+- Nutrition is stored per 100 g with grams + a `gramsEstimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.
 - Photo meal estimation runs in a server function (src/lib/meal-ai.functions.ts) through the AI gateway; never call the model from the browser.
 - Text food estimates use a server function and validated per-100 g nutrition including oil; retain a separate nutrition-estimated flag so confirming grams cannot imply verified nutrition.
 - Native Android/iOS shells live in mobile/ as an independent Capacitor package loading a configured published HTTPS origin; TanStack server code stays hosted. Keep app features web-standard and never use the viewer-gated preview address for distribution.
