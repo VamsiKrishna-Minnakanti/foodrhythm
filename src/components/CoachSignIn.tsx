@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 
 export function CoachSignIn() {
   const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
@@ -39,7 +38,7 @@ export function CoachSignIn() {
       setBusy(false);
     }
   }
-  async function social(provider: "google" | "lovable") {
+  async function social(provider: "google") {
     setBusy(true);
     setMessage("");
     try {
@@ -87,10 +86,6 @@ export function CoachSignIn() {
               />
             </svg>
             Continue with Google
-          </Button>
-          <Button variant="outline" disabled={busy} onClick={() => social("lovable")}>
-            <LovableMark />
-            Continue with Lovable
           </Button>
         </div>
       )}
