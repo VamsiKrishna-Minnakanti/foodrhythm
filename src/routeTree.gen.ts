@@ -19,6 +19,7 @@ import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as MealIdRouteImport } from './routes/meal.$id'
+import { Route as ApiMobileV1SplatRouteImport } from './routes/api/mobile/v1/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const MealIdRoute = MealIdRouteImport.update({
   path: '/meal/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMobileV1SplatRoute = ApiMobileV1SplatRouteImport.update({
+  id: '/api/mobile/v1/$',
+  path: '/api/mobile/v1/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
   '/meal/$id': typeof MealIdRoute
+  '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
   '/meal/$id': typeof MealIdRoute
+  '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
   '/meal/$id': typeof MealIdRoute
+  '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/coach'
     | '/meal/$id'
+    | '/api/mobile/v1/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/coach'
     | '/meal/$id'
+    | '/api/mobile/v1/$'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/coach'
     | '/meal/$id'
+    | '/api/mobile/v1/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   ApiCoachRoute: typeof ApiCoachRoute
   MealIdRoute: typeof MealIdRoute
+  ApiMobileV1SplatRoute: typeof ApiMobileV1SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MealIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mobile/v1/$': {
+      id: '/api/mobile/v1/$'
+      path: '/api/mobile/v1/$'
+      fullPath: '/api/mobile/v1/$'
+      preLoaderRoute: typeof ApiMobileV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +266,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   ApiCoachRoute: ApiCoachRoute,
   MealIdRoute: MealIdRoute,
+  ApiMobileV1SplatRoute: ApiMobileV1SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

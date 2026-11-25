@@ -31,14 +31,22 @@ export const OIL_FAT_PER_TSP = 4.5;
 
 export function itemTotals(i: PlateItem) {
   const f = i.grams / 100;
-  return { kcal: i.kcalPer100 * f, protein: i.proteinPer100 * f, carbs: i.carbsPer100 * f, fat: i.fatPer100 * f };
+  return {
+    kcal: i.kcalPer100 * f,
+    protein: i.proteinPer100 * f,
+    carbs: i.carbsPer100 * f,
+    fat: i.fatPer100 * f,
+  };
 }
 
 export function mealTotals(m: Pick<MealEntry, "items" | "oilTsp">) {
   const t = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
   for (const i of m.items) {
     const x = itemTotals(i);
-    t.kcal += x.kcal; t.protein += x.protein; t.carbs += x.carbs; t.fat += x.fat;
+    t.kcal += x.kcal;
+    t.protein += x.protein;
+    t.carbs += x.carbs;
+    t.fat += x.fat;
   }
   t.kcal += m.oilTsp * OIL_KCAL_PER_TSP;
   t.fat += m.oilTsp * OIL_FAT_PER_TSP;
@@ -47,7 +55,15 @@ export function mealTotals(m: Pick<MealEntry, "items" | "oilTsp">) {
 
 export function dayTotals(meals: MealEntry[]) {
   return meals.reduce(
-    (a, m) => { const t = mealTotals(m); return { kcal: a.kcal + t.kcal, protein: a.protein + t.protein, carbs: a.carbs + t.carbs, fat: a.fat + t.fat }; },
+    (a, m) => {
+      const t = mealTotals(m);
+      return {
+        kcal: a.kcal + t.kcal,
+        protein: a.protein + t.protein,
+        carbs: a.carbs + t.carbs,
+        fat: a.fat + t.fat,
+      };
+    },
     { kcal: 0, protein: 0, carbs: 0, fat: 0 },
   );
 }
@@ -75,7 +91,13 @@ export const GOALS: Record<Goal, { label: string; adj: number }> = {
 };
 
 export interface Profile {
-  name: string; sex: "male" | "female"; age: number; weightKg: number; heightCm: number; activity: Activity; goal: Goal;
+  name: string;
+  sex: "male" | "female";
+  age: number;
+  weightKg: number;
+  heightCm: number;
+  activity: Activity;
+  goal: Goal;
 }
 
 /** Mifflin–St Jeor BMR × activity + goal adjustment, rounded. */
