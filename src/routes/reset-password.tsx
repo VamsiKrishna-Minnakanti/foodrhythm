@@ -7,10 +7,10 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset password — FitTrack" },
-      { name: "description", content: "Securely reset your FitTrack account password." },
-      { property: "og:title", content: "Reset password — FitTrack" },
-      { property: "og:description", content: "Securely reset your FitTrack account password." },
+      { title: "Reset password — FoodRhythm" },
+      { name: "description", content: "Securely reset your FoodRhythm account password." },
+      { property: "og:title", content: "Reset password — FoodRhythm" },
+      { property: "og:description", content: "Securely reset your FoodRhythm account password." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

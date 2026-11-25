@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>FitTrack</string>
+        <string>FoodRhythm</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>FitTrack uses your camera to scan food barcodes and photograph meals.</string>
+	<string>FoodRhythm uses your camera to scan food barcodes and photograph meals.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a meal photo for a nutrition estimate.</string>
 	<key>UIApplicationSceneManifest</key>

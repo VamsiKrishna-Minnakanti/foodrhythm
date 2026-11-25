@@ -1,6 +1,6 @@
 {
   "appId": "app.fittrack.mobile",
-  "appName": "FitTrack",
+  "appName": "FoodRhythm",
   "webDir": "www",
   "android": { "allowMixedContent": false },
   "ios": { "contentInset": "automatic" }

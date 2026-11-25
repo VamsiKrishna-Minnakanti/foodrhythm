@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## FitTrack decisions
+## FoodRhythm decisions
 - Signed-in meals use owner-scoped server functions with RLS, per-account local caches and durable mutation queues; realtime and focus refresh remote changes. Guest meals import only through explicit ownership confirmation to avoid account leakage. Last successful save wins for concurrent edits to the same meal.
 - Signed-in profiles sync explicitly through owner-scoped server functions and hydrate the local profile at sign-in.
 - Nutrition is stored per 100 g with grams + an `estimated` flag per amount, so corrections recompute instantly and AI guesses stay visible until confirmed.

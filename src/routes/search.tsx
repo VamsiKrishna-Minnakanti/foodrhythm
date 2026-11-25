@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (s: Record<string, unknown>): { meal?: MealType } => (MEAL_TYPES.includes(s["meal"] as MealType) ? { meal: s["meal"] as MealType } : {}),
-  head: () => ({ meta: [ { title: "Search foods — FitTrack" }, { name: "description", content: "Search home dishes and millions of packaged foods to log calories." }, { property: "og:title", content: "Search foods — FitTrack" }, { property: "og:description", content: "Search home dishes and millions of packaged foods to log calories." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Search foods — FoodRhythm" }, { name: "description", content: "Search home dishes and millions of packaged foods to log calories." }, { property: "og:title", content: "Search foods — FoodRhythm" }, { property: "og:description", content: "Search home dishes and millions of packaged foods to log calories." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
   component: SearchPage,
 });
 

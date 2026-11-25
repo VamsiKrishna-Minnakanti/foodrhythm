@@ -1,10 +1,10 @@
-# FitTrack roadmap
+# FoodRhythm roadmap
 - [x] Rename the nutrition coach to SaviAI
 - [x] Sync meal logs privately across devices, including edits and deletions
 - [x] AI nutrition coach, one ongoing conversation saved across devices with sign-in
 - [x] Sync profile across devices when signed in
 - [x] AI food search with editable, visibly estimated nutrition
-- [x] Rebuild FitTrack as mobile web app (dashboard, food search, reports, profile)
+- [x] Rebuild FoodRhythm as mobile web app (dashboard, food search, reports, profile)
 - [x] AI photo meal logging: estimate items/portions, flag estimated quantities, adjust oil, confirm
 - [x] Competitor benchmark sheet (10 meals)
 - [x] Generate Android/iOS Capacitor source projects and downloadable packaging kit

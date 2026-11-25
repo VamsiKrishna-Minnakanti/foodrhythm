@@ -5,7 +5,7 @@ import { useStore, actions } from "@/lib/store";
 import { dayTotals, mealTotals, estimatedCount, dailyCalorieGoal, todayKey, MEAL_TYPES } from "@/lib/nutrition";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [ { title: "Today — FitTrack" }, { name: "description", content: "Your calories, macros, water and meals for today." }, { property: "og:title", content: "Today — FitTrack" }, { property: "og:description", content: "Your calories, macros, water and meals for today." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Today — FoodRhythm" }, { name: "description", content: "Your calories, macros, water and meals for today." }, { property: "og:title", content: "Today — FoodRhythm" }, { property: "og:description", content: "Your calories, macros, water and meals for today." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
   component: Today,
 });
 

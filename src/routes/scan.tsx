@@ -10,7 +10,7 @@ import { defaultMealType } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/scan")({
-  head: () => ({ meta: [ { title: "Scan barcode — FitTrack" }, { name: "description", content: "Scan a packaged food's barcode to log its calories in seconds." }, { property: "og:title", content: "Scan barcode — FitTrack" }, { property: "og:description", content: "Scan a packaged food's barcode to log its calories in seconds." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Scan barcode — FoodRhythm" }, { name: "description", content: "Scan a packaged food's barcode to log its calories in seconds." }, { property: "og:title", content: "Scan barcode — FoodRhythm" }, { property: "og:description", content: "Scan a packaged food's barcode to log its calories in seconds." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
   component: ScanPage,
 });
 

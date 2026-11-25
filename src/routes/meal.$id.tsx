@@ -6,7 +6,7 @@ import { MealEditor, type Draft } from "@/components/MealEditor";
 import { useStore, actions } from "@/lib/store";
 
 export const Route = createFileRoute("/meal/$id")({
-  head: () => ({ meta: [ { title: "Edit meal — FitTrack" }, { name: "description", content: "Correct portions and cooking oil for a logged meal." }, { property: "og:title", content: "Edit meal — FitTrack" }, { property: "og:description", content: "Correct portions and cooking oil for a logged meal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Edit meal — FoodRhythm" }, { name: "description", content: "Correct portions and cooking oil for a logged meal." }, { property: "og:title", content: "Edit meal — FoodRhythm" }, { property: "og:description", content: "Correct portions and cooking oil for a logged meal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
   component: EditMeal,
 });
 

@@ -1,4 +1,4 @@
-# FitTrack — Android APK build steps
+# FoodRhythm — Android APK build steps
 
 ## Published app address
 
@@ -6,7 +6,7 @@
 
 This address returned HTTP 200 when checked on November 22, 2026. Open it on your phone before building. Do not use the Lovable preview address.
 
-These steps build a test APK from the existing packaging kit on your computer. No APK has been compiled or device-tested here. The app loads the hosted FitTrack website and requires internet access; its AI and account syncing remain hosted.
+These steps build a test APK from the existing packaging kit on your computer. No APK has been compiled or device-tested here. The app loads the hosted FoodRhythm website and requires internet access; its AI and account syncing remain hosted.
 
 ## 1. Install the tools
 
@@ -40,7 +40,7 @@ Before building, confirm `capacitor.config.json` contains:
 }
 ```
 
-This is a fragment, not a replacement for the full configuration. The configure command preserves the application ID, name and other settings. It defaults to `app.fittrack.mobile` and `FitTrack`.
+This is a fragment, not a replacement for the full configuration. The configure command preserves the application ID, name and other settings. It defaults to `app.fittrack.mobile` and `FoodRhythm`.
 
 ## 3. Build the test APK
 
@@ -84,11 +84,11 @@ adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Use only your own computer for USB debugging. If Android reports incompatible signatures from a previous FitTrack build, sync any local meals before uninstalling the old app; uninstalling removes its device-local data. Then install the new APK.
+Use only your own computer for USB debugging. If Android reports incompatible signatures from a previous FoodRhythm build, sync any local meals before uninstalling the old app; uninstalling removes its device-local data. Then install the new APK.
 
 ## 5. Verify on the device
 
-- Open FitTrack with internet access and confirm Today loads rather than the setup placeholder.
+- Open FoodRhythm with internet access and confirm Today loads rather than the setup placeholder.
 - For initial testing use email/password sign-in. Google and Lovable sign-in inside the embedded browser have not been validated; a native browser/deep-link sign-in flow is not included in this starter.
 - Allow camera access, scan a real packaged-food barcode, correct the portion, log it and confirm it appears on Today. Also check manual barcode entry and camera-permission denial/recovery.
 - Upload a meal photo and confirm AI-estimated quantities remain visibly marked until you confirm them.
@@ -109,4 +109,4 @@ For a shareable release APK, use **Build → Generate Signed App Bundle or APK �
 
 For Google Play, choose **Android App Bundle (AAB)** instead. Store release also needs app icons, privacy/data-safety declarations and review; approval is not guaranteed for a hosted-web wrapper.
 
-A download QR code is useful only after the actual APK is hosted at a trusted HTTPS download address. A QR for the FitTrack website opens the website, not an APK installer.
+A download QR code is useful only after the actual APK is hosted at a trusted HTTPS download address. A QR for the FoodRhythm website opens the website, not an APK installer.

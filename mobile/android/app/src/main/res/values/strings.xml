@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">FitTrack</string>
-    <string name="title_activity_main">FitTrack</string>
+    <string name="app_name">FoodRhythm</string>
+    <string name="title_activity_main">FoodRhythm</string>
     <string name="package_name">app.fittrack.mobile</string>
     <string name="custom_url_scheme">app.fittrack.mobile</string>
 </resources>

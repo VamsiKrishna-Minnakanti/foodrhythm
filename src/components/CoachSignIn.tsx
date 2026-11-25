@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logo from "@/assets/foodrhythm-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,6 +55,7 @@ export function CoachSignIn() {
   }
   return (
     <section className="space-y-4 py-6">
+      <img src={logo.url} alt="FoodRhythm logo" width={48} height={48} className="mb-3 h-12 w-12 rounded-xl" />
       <h2 className="text-2xl">
         {mode === "signup"
           ? "Create your account"

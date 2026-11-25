@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/foodrhythm-logo.png.asset.json";
 import { Home, Camera, Search, BarChart3, User, Leaf } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -16,6 +17,7 @@ export function AppShell({ children, title, subtitle }: { children: ReactNode; t
     <div className="mx-auto min-h-screen max-w-md bg-background pb-28">
       {title && (
         <header className="px-5 pt-8 pb-4">
+          <div className="mb-3 flex items-center gap-2"><img src={logo.url} alt="FoodRhythm logo" width={28} height={28} className="h-7 w-7 rounded-md" /><span className="text-sm font-bold text-foreground">FoodRhythm</span></div>
           {subtitle && <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{subtitle}</p>}
           <h1 className="text-3xl font-semibold text-foreground">{title}</h1>
         </header>

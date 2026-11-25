@@ -1,10 +1,10 @@
-# FitTrack Android and iPhone packaging
+# FoodRhythm Android and iPhone packaging
 
-This is a Capacitor native shell for the hosted FitTrack app, not an APK or IPA. It uses the same hosted app for server-side AI, sign-in and private meal syncing; do not copy the TanStack server build into a phone app. An internet connection is required to load the hosted app. Existing device-local web logs do not automatically move into the native app's separate storage; sign in and sync them first.
+This is a Capacitor native shell for the hosted FoodRhythm app, not an APK or IPA. It uses the same hosted app for server-side AI, sign-in and private meal syncing; do not copy the TanStack server build into a phone app. An internet connection is required to load the hosted app. Existing device-local web logs do not automatically move into the native app's separate storage; sign in and sync them first.
 
-## Connect to FitTrack
+## Connect to FoodRhythm
 
-1. Use FitTrack's published HTTPS address: `https://app-improvement-garden.lovable.app` (not the preview address).
+1. Use FoodRhythm's published HTTPS address: `https://app-improvement-garden.lovable.app` (not the preview address).
 2. Install Node.js 22 or newer and run `npm install` in this folder.
 3. Run `npm run configure -- https://app-improvement-garden.lovable.app`.
 4. Run `npm run sync`.
@@ -13,7 +13,7 @@ The provisional application ID is `app.fittrack.mobile`. Replace it in the confi
 
 ## Android APK
 
-See [Android APK build steps](ANDROID-APK-BUILD.md) for exact setup, build, installation and device checks using the published FitTrack address.
+See [Android APK build steps](ANDROID-APK-BUILD.md) for exact setup, build, installation and device checks using the published FoodRhythm address.
 
 Install Android Studio and the SDK/JDK required by the generated project. Open this folder's `android` project with `npm run android`. Let Gradle sync, connect an Android phone, and run the app.
 

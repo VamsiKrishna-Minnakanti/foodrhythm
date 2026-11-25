@@ -11,7 +11,7 @@ import { actions } from "@/lib/store";
 import { todayKey } from "@/lib/nutrition";
 
 export const Route = createFileRoute("/log")({
-  head: () => ({ meta: [ { title: "Snap a meal — FitTrack" }, { name: "description", content: "Photograph your plate and let AI estimate foods, portions and cooking oil for you to confirm." }, { property: "og:title", content: "Snap a meal — FitTrack" }, { property: "og:description", content: "Photograph your plate and let AI estimate foods, portions and cooking oil for you to confirm." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
+  head: () => ({ meta: [ { title: "Snap a meal — FoodRhythm" }, { name: "description", content: "Photograph your plate and let AI estimate foods, portions and cooking oil for you to confirm." }, { property: "og:title", content: "Snap a meal — FoodRhythm" }, { property: "og:description", content: "Photograph your plate and let AI estimate foods, portions and cooking oil for you to confirm." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
   component: LogPhoto,
 });
 

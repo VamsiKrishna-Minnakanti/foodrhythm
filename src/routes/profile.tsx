@@ -20,12 +20,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — FitTrack" },
+      { title: "Profile — FoodRhythm" },
       {
         name: "description",
         content: "Set your body stats and goal to get a personal daily calorie target.",
       },
-      { property: "og:title", content: "Profile — FitTrack" },
+      { property: "og:title", content: "Profile — FoodRhythm" },
       {
         property: "og:description",
         content: "Set your body stats and goal to get a personal daily calorie target.",
