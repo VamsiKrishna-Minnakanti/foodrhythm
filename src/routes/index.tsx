@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Camera, Sparkles, GlassWater, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { BrandMark } from "@/components/BrandMark";
 import { useStore, actions } from "@/lib/store";
 import { dayTotals, mealTotals, estimatedCount, dailyCalorieGoal, todayKey, MEAL_TYPES } from "@/lib/nutrition";
 
@@ -21,6 +22,7 @@ function Today() {
   return (
     <AppShell>
       <section className="bg-hero -mx-5 rounded-b-[2rem] px-5 pt-8 pb-6 text-primary-foreground">
+        <BrandMark className="mb-3" />
         <p className="text-xs font-semibold uppercase tracking-widest opacity-80">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" })}</p>
         <h1 className="text-3xl font-semibold">{profile.name ? `Hi, ${profile.name}` : "Today"}</h1>
         <div className="mt-5 flex items-center gap-5">
