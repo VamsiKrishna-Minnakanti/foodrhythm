@@ -59,7 +59,7 @@ export function CoachSignIn() {
           ? "Create your account"
           : mode === "forgot"
             ? "Reset your password"
-            : "Sign in to talk with Savy"}
+            : "Sign in to talk with SaviAI"}
       </h2>
       <p className="text-sm text-muted-foreground">
         Your meals, conversation and saved profile stay private to your account across devices.

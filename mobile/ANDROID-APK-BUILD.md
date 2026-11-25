@@ -92,7 +92,7 @@ Use only your own computer for USB debugging. If Android reports incompatible si
 - For initial testing use email/password sign-in. Google and Lovable sign-in inside the embedded browser have not been validated; a native browser/deep-link sign-in flow is not included in this starter.
 - Allow camera access, scan a real packaged-food barcode, correct the portion, log it and confirm it appears on Today. Also check manual barcode entry and camera-permission denial/recovery.
 - Upload a meal photo and confirm AI-estimated quantities remain visibly marked until you confirm them.
-- Sign into the same account on another device or the published website; verify meal edits/deletions, saved profile and Savy conversation sync. Sign out and confirm account meals and conversation are hidden.
+- Sign into the same account on another device or the published website; verify meal edits/deletions, saved profile and SaviAI conversation sync. Sign out and confirm account meals and conversation are hidden.
 - Device-local website meals do not automatically appear in the APK's separate storage. Sync them to your account on the website first; import guest meals only after confirming they are yours.
 
 ## Troubleshooting

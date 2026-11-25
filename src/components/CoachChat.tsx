@@ -88,7 +88,7 @@ export function CoachChat() {
         }),
         signal: control.signal,
       });
-      if (!response.ok || !response.body) throw new Error("Couldn't reach Savy. Please try later.");
+      if (!response.ok || !response.body) throw new Error("Couldn't reach SaviAI. Please try later.");
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -173,7 +173,7 @@ export function CoachChat() {
               </MessageContent>
             </Message>
           ))}
-          {status === "submitted" && <Shimmer>Savy is thinking…</Shimmer>}
+          {status === "submitted" && <Shimmer>SaviAI is thinking…</Shimmer>}
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
@@ -205,11 +205,11 @@ export function CoachChat() {
         <PromptInputTextarea
           ref={textarea}
           autoFocus
-          aria-label="Message Savy"
+          aria-label="Message SaviAI"
           maxLength={2000}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Savy about your nutrition…"
+          placeholder="Ask SaviAI about your nutrition…"
         />
         <PromptInputFooter className="justify-end">
           <PromptInputSubmit

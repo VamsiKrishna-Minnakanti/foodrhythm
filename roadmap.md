@@ -1,5 +1,5 @@
 # FitTrack roadmap
-- [x] Rename the nutrition coach to Savy
+- [x] Rename the nutrition coach to SaviAI
 - [x] Sync meal logs privately across devices, including edits and deletions
 - [x] AI nutrition coach, one ongoing conversation saved across devices with sign-in
 - [x] Sync profile across devices when signed in

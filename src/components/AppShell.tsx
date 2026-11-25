@@ -8,7 +8,7 @@ const NAV = [
   { to: "/log", label: "Snap", icon: Camera, primary: true },
   { to: "/reports", label: "Reports", icon: BarChart3 },
   { to: "/profile", label: "Profile", icon: User },
-  { to: "/coach", label: "Savy", icon: Leaf },
+  { to: "/coach", label: "SaviAI", icon: Leaf },
 ] as const;
 
 export function AppShell({ children, title, subtitle }: { children: ReactNode; title?: string; subtitle?: string }) {
