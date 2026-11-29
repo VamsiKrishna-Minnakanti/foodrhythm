@@ -57,7 +57,7 @@ describe("Capacitor Google session handoff", () => {
         isPluginAvailable: () => true,
         Plugins: {
           App: {
-            addListener: vi.fn(async (_event, receive: typeof warmCallback) => {
+            addListener: vi.fn((_event, receive: typeof warmCallback) => {
               warmCallback = receive;
               return { remove: vi.fn().mockResolvedValue(undefined) };
             }),

@@ -7,7 +7,7 @@ type Listener = { remove(): Promise<void> };
 type Plugins = {
   App: {
     getLaunchUrl(): Promise<UrlEvent | undefined>;
-    addListener(event: "appUrlOpen", listener: (event: UrlEvent) => void): Promise<Listener>;
+    addListener(event: "appUrlOpen", listener: (event: UrlEvent) => void): Listener | Promise<Listener>;
   };
   Browser: {
     open(options: { url: string }): Promise<void>;
@@ -136,7 +136,7 @@ export function listenForMobileGoogleSignIn(onSuccess: () => void, onFailure: ()
         if (active) onFailure();
       });
   };
-  const listener = plugins.App.addListener("appUrlOpen", receive);
+  const listener = Promise.resolve(plugins.App.addListener("appUrlOpen", receive));
   void listener
     .then(() => plugins.App.getLaunchUrl())
     .then((event) => {
