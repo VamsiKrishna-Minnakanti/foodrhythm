@@ -6,7 +6,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { openMobileGoogleSignIn } from "@/lib/mobile-google";
 import { lovable } from "@/integrations/lovable";
 
-export function CoachSignIn() {
+export function CoachSignIn({
+  heading,
+  redirectPath = "/coach",
+}: {
+  heading?: string;
+  redirectPath?: "/coach" | "/delete-account";
+}) {
   const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,7 +32,7 @@ export function CoachSignIn() {
         const { error, data } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}/coach` },
+          options: { emailRedirectTo: `${window.location.origin}${redirectPath}` },
         });
         if (error) throw error;
         if (!data.session) setMessage("Check your email to confirm your account, then sign in.");
@@ -46,7 +52,7 @@ export function CoachSignIn() {
     try {
       if (await openMobileGoogleSignIn()) return;
       const result = await lovable.auth.signInWithOAuth(provider, {
-        redirect_uri: `${window.location.origin}/coach`,
+        redirect_uri: `${window.location.origin}${redirectPath}`,
       });
       if (result.error) throw result.error;
     } catch (error) {
@@ -57,13 +63,19 @@ export function CoachSignIn() {
   }
   return (
     <section className="space-y-4 py-6">
-      <img src={logo.url} alt="FoodRhythm logo" width={48} height={48} className="mb-3 h-12 w-12 rounded-xl" />
+      <img
+        src={logo.url}
+        alt="FoodRhythm logo"
+        width={48}
+        height={48}
+        className="mb-3 h-12 w-12 rounded-xl"
+      />
       <h2 className="text-2xl">
         {mode === "signup"
           ? "Create your account"
           : mode === "forgot"
             ? "Reset your password"
-            : "Sign in to talk with SaviAI"}
+            : (heading ?? "Sign in to talk with SaviAI")}
       </h2>
       <p className="text-sm text-muted-foreground">
         Your meals, conversation and saved profile stay private to your account across devices.

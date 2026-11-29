@@ -103,6 +103,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_own_account: { Args: never; Returns: undefined }
       issue_mobile_auth_handoff: {
         Args: { p_challenge: string; p_ciphertext: string; p_code_hash: string }
         Returns: number

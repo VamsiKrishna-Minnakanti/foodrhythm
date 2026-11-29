@@ -7,7 +7,10 @@ type Listener = { remove(): Promise<void> };
 type Plugins = {
   App: {
     getLaunchUrl(): Promise<UrlEvent | undefined>;
-    addListener(event: "appUrlOpen", listener: (event: UrlEvent) => void): Listener | Promise<Listener>;
+    addListener(
+      event: "appUrlOpen",
+      listener: (event: UrlEvent) => void,
+    ): Listener | Promise<Listener>;
   };
   Browser: {
     open(options: { url: string }): Promise<void>;
@@ -41,6 +44,7 @@ function nativePlugins(): Plugins | undefined {
   ) {
     return capacitor.Plugins;
   }
+  return undefined;
 }
 
 export function clearMobileGoogleAttempt() {
@@ -85,6 +89,7 @@ export function parseMobileGoogleCallback(raw: string) {
   } catch {
     // Ignore unrelated or malformed deep links.
   }
+  return undefined;
 }
 
 async function completeMobileGoogleSignIn(raw: string, browser: Plugins["Browser"]) {
@@ -123,7 +128,7 @@ async function completeMobileGoogleSignIn(raw: string, browser: Plugins["Browser
 
 export function listenForMobileGoogleSignIn(onSuccess: () => void, onFailure: () => void) {
   const plugins = nativePlugins();
-  if (!plugins) return;
+  if (!plugins) return undefined;
 
   let active = true;
   const receive = ({ url }: UrlEvent) => {

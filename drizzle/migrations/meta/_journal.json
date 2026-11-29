@@ -29,6 +29,13 @@
       "when": 1795935235339,
       "tag": "0003_lock_mobile_handoff_direct_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795936776225,
+      "tag": "0004_delete_own_account",
+      "breakpoints": true
     }
   ]
 }

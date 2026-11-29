@@ -74,6 +74,18 @@ export const mealSync = {
     state = { ...state, syncStatus: id ? "syncing" : "local" };
     subs.forEach((f) => f());
   },
+  clearAccount(id: string) {
+    try {
+      localStorage.removeItem(`${KEY}:account:${id}`);
+    } finally {
+      if (accountId === id) {
+        accountId = null;
+        state = { ...DEFAULT };
+        loaded = true;
+        subs.forEach((f) => f());
+      }
+    }
+  },
   status(status: State["syncStatus"]) {
     if (state.syncStatus !== status) set({ ...state, syncStatus: status });
   },

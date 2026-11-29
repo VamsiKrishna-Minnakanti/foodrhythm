@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { DeleteAccount } from "@/components/DeleteAccount";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -175,6 +176,16 @@ function ProfilePage() {
           <Link to="/coach">Sign in to sync your profile</Link>
         </Button>
       )}
+      <section className="mt-8 space-y-3 border-t border-border pt-6">
+        <h2 className="font-semibold">Privacy & Account</h2>
+        <p className="text-sm text-muted-foreground">
+          Learn how FoodRhythm handles your information or permanently delete your account.
+        </p>
+        <Button asChild variant="outline" className="w-full justify-start">
+          <Link to="/privacy">Privacy Policy</Link>
+        </Button>
+        {user && <DeleteAccount />}
+      </section>
     </AppShell>
   );
 }
