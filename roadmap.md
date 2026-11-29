@@ -9,3 +9,5 @@
 - [x] Competitor benchmark sheet (10 meals)
 - [x] Generate Android/iOS Capacitor source projects and downloadable packaging kit
 - [ ] APK/IPA installers or installation QR: blocked by native build/signing tools and a published destination
+- [x] Managed Google mobile browser entry, encrypted single-use verifier-bound handoff, tests and integration contract (preview only)
+- [ ] End-to-end Google sign-in on Android/iOS: blocked by native callback/WebView wiring and real-device Google validation

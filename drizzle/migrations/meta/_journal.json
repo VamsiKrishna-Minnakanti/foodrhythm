@@ -15,6 +15,20 @@
       "when": 1795308702966,
       "tag": "0001_private_meal_logs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795934806934,
+      "tag": "0002_mobile_google_handoff",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795935235339,
+      "tag": "0003_lock_mobile_handoff_direct_access",
+      "breakpoints": true
     }
   ]
 }

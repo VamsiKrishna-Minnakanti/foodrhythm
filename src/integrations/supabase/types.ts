@@ -56,6 +56,33 @@ export type Database = {
         }
         Relationships: []
       }
+      mobile_auth_handoffs: {
+        Row: {
+          challenge: string
+          ciphertext: string
+          code_hash: string
+          created_at: string
+          expires_at: string
+          user_id: string
+        }
+        Insert: {
+          challenge: string
+          ciphertext: string
+          code_hash: string
+          created_at?: string
+          expires_at?: string
+          user_id: string
+        }
+        Update: {
+          challenge?: string
+          ciphertext?: string
+          code_hash?: string
+          created_at?: string
+          expires_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           data: Json | null
@@ -76,7 +103,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      issue_mobile_auth_handoff: {
+        Args: { p_challenge: string; p_ciphertext: string; p_code_hash: string }
+        Returns: number
+      }
+      redeem_mobile_auth_handoff: {
+        Args: { p_code: string; p_verifier: string }
+        Returns: {
+          ciphertext: string
+          user_id: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
