@@ -155,9 +155,10 @@ function PrivacyPage() {
           </p>
           <p className="rounded-2xl bg-muted p-4">
             <strong>Not verified:</strong> the app’s available code and settings do not establish
-            how long hosting backups, AI providers, Open Food Facts, or other service-provider
-            operational logs retain information. Their applicable policies and settings govern that
-            retention; account deletion may not immediately remove backup copies.
+            the downstream AI processors or how long hosting backups, AI providers, Open Food Facts,
+            or other service-provider operational logs retain information. Their applicable policies
+            and settings govern that sharing and retention; account deletion may not immediately
+            remove backup copies.
           </p>
         </section>
 

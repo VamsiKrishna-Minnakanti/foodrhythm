@@ -41,11 +41,9 @@ export function DeleteAccount() {
     setError("");
     try {
       await deleteAccount();
-    } catch (cause) {
+    } catch {
       setError(
-        cause instanceof Error
-          ? cause.message
-          : "We couldn't delete your account. Your local data was not cleared; please try again.",
+        "We couldn't confirm account deletion. Your local data was not cleared. Check your connection and try again.",
       );
       setBusy(false);
       return;
