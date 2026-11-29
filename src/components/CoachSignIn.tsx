@@ -3,6 +3,7 @@ import logo from "@/assets/foodrhythm-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { openMobileGoogleSignIn } from "@/lib/mobile-google";
 import { lovable } from "@/integrations/lovable";
 
 export function CoachSignIn() {
@@ -43,6 +44,7 @@ export function CoachSignIn() {
     setBusy(true);
     setMessage("");
     try {
+      if (await openMobileGoogleSignIn()) return;
       const result = await lovable.auth.signInWithOAuth(provider, {
         redirect_uri: `${window.location.origin}/coach`,
       });
