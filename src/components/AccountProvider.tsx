@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { loadCloudProfile } from "@/lib/coach.functions";
 import { actions, mealSync } from "@/lib/store";
 import { MealSync } from "./MealSync";
+import { clearMobileGoogleAttempt, listenForMobileGoogleSignIn } from "@/lib/mobile-google";
 import { toast } from "sonner";
 
 const AccountContext = createContext<{ user: User | null; ready: boolean }>({
@@ -34,8 +35,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       mealSync.switchAccount(session?.user.id ?? null);
       setUser(session?.user ?? null);
       setReady(true);
-      if (event === "SIGNED_OUT") queryClient.clear();
-      else void queryClient.invalidateQueries();
+      if (event === "SIGNED_OUT") {
+        clearMobileGoogleAttempt();
+        queryClient.clear();
+      } else void queryClient.invalidateQueries();
       void router.invalidate();
     });
     return () => {
@@ -43,6 +46,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       data.subscription.unsubscribe();
     };
   }, [queryClient, router]);
+  useEffect(
+    () =>
+      listenForMobileGoogleSignIn(
+        () => void router.navigate({ to: "/coach", replace: true }),
+        () => toast.error("Couldn't finish Google sign-in. Please try again."),
+      ),
+    [router],
+  );
   useEffect(() => {
     if (!user?.id) return;
     let active = true;

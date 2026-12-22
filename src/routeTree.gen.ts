@@ -11,15 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CoachRouteImport } from './routes/coach'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as LogRouteImport } from './routes/log'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
+import { Route as AuthMobileRouteImport } from './routes/auth/mobile'
 import { Route as MealIdRouteImport } from './routes/meal.$id'
 import { Route as ApiMobileV1SplatRouteImport } from './routes/api/mobile/v1/$'
+import { Route as ApiPublicMobileAuthV1SplatRouteImport } from './routes/api/public/mobile-auth/v1/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,9 +35,19 @@ const CoachRoute = CoachRouteImport.update({
   path: '/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LogRoute = LogRouteImport.update({
   id: '/log',
   path: '/log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -66,6 +80,11 @@ const ApiCoachRoute = ApiCoachRouteImport.update({
   path: '/api/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthMobileRoute = AuthMobileRouteImport.update({
+  id: '/auth/mobile',
+  path: '/auth/mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MealIdRoute = MealIdRouteImport.update({
   id: '/meal/$id',
   path: '/meal/$id',
@@ -76,101 +95,135 @@ const ApiMobileV1SplatRoute = ApiMobileV1SplatRouteImport.update({
   path: '/api/mobile/v1/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMobileAuthV1SplatRoute =
+  ApiPublicMobileAuthV1SplatRouteImport.update({
+    id: '/api/public/mobile-auth/v1/$',
+    path: '/api/public/mobile-auth/v1/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/coach': typeof CoachRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/log': typeof LogRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
+  '/auth/mobile': typeof AuthMobileRoute
   '/meal/$id': typeof MealIdRoute
   '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
+  '/api/public/mobile-auth/v1/$': typeof ApiPublicMobileAuthV1SplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/coach': typeof CoachRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/log': typeof LogRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
+  '/auth/mobile': typeof AuthMobileRoute
   '/meal/$id': typeof MealIdRoute
   '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
+  '/api/public/mobile-auth/v1/$': typeof ApiPublicMobileAuthV1SplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/coach': typeof CoachRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/log': typeof LogRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/reports': typeof ReportsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/search': typeof SearchRoute
   '/api/coach': typeof ApiCoachRoute
+  '/auth/mobile': typeof AuthMobileRoute
   '/meal/$id': typeof MealIdRoute
   '/api/mobile/v1/$': typeof ApiMobileV1SplatRoute
+  '/api/public/mobile-auth/v1/$': typeof ApiPublicMobileAuthV1SplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/coach'
+    | '/delete-account'
     | '/log'
+    | '/privacy'
     | '/profile'
     | '/reports'
     | '/reset-password'
     | '/scan'
     | '/search'
     | '/api/coach'
+    | '/auth/mobile'
     | '/meal/$id'
     | '/api/mobile/v1/$'
+    | '/api/public/mobile-auth/v1/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/coach'
+    | '/delete-account'
     | '/log'
+    | '/privacy'
     | '/profile'
     | '/reports'
     | '/reset-password'
     | '/scan'
     | '/search'
     | '/api/coach'
+    | '/auth/mobile'
     | '/meal/$id'
     | '/api/mobile/v1/$'
+    | '/api/public/mobile-auth/v1/$'
   id:
     | '__root__'
     | '/'
     | '/coach'
+    | '/delete-account'
     | '/log'
+    | '/privacy'
     | '/profile'
     | '/reports'
     | '/reset-password'
     | '/scan'
     | '/search'
     | '/api/coach'
+    | '/auth/mobile'
     | '/meal/$id'
     | '/api/mobile/v1/$'
+    | '/api/public/mobile-auth/v1/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CoachRoute: typeof CoachRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   LogRoute: typeof LogRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   ReportsRoute: typeof ReportsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
   SearchRoute: typeof SearchRoute
   ApiCoachRoute: typeof ApiCoachRoute
+  AuthMobileRoute: typeof AuthMobileRoute
   MealIdRoute: typeof MealIdRoute
   ApiMobileV1SplatRoute: typeof ApiMobileV1SplatRoute
+  ApiPublicMobileAuthV1SplatRoute: typeof ApiPublicMobileAuthV1SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -189,11 +242,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/log': {
       id: '/log'
       path: '/log'
       fullPath: '/log'
       preLoaderRoute: typeof LogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -238,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCoachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/mobile': {
+      id: '/auth/mobile'
+      path: '/auth/mobile'
+      fullPath: '/auth/mobile'
+      preLoaderRoute: typeof AuthMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/meal/$id': {
       id: '/meal/$id'
       path: '/meal/$id'
@@ -252,21 +326,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMobileV1SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mobile-auth/v1/$': {
+      id: '/api/public/mobile-auth/v1/$'
+      path: '/api/public/mobile-auth/v1/$'
+      fullPath: '/api/public/mobile-auth/v1/$'
+      preLoaderRoute: typeof ApiPublicMobileAuthV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CoachRoute: CoachRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   LogRoute: LogRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   ReportsRoute: ReportsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
   SearchRoute: SearchRoute,
   ApiCoachRoute: ApiCoachRoute,
+  AuthMobileRoute: AuthMobileRoute,
   MealIdRoute: MealIdRoute,
   ApiMobileV1SplatRoute: ApiMobileV1SplatRoute,
+  ApiPublicMobileAuthV1SplatRoute: ApiPublicMobileAuthV1SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
